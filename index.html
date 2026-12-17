@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>לוח זמני תפילות - בית כנסת הראל בת ים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1628;
+      --card-bg: #132238;
+      --accent-gold: #e5b95c;
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-subtle: rgba(229, 185, 92, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5vh 2vw;
+      user-select: none;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--accent-gold);
+      padding-bottom: 1vh;
+      margin-bottom: 1.5vh;
+    }
+
+    .title-area h1 {
+      font-size: 5.5vh;
+      font-weight: 800;
+      color: var(--accent-gold);
+      line-height: 1.1;
+    }
+
+    .date-area {
+      font-size: 3vh;
+      color: var(--text-muted);
+      margin-top: 0.3vh;
+    }
+
+    .clock {
+      font-size: 7.5vh;
+      font-weight: 800;
+      color: var(--text-light);
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+      background: var(--card-bg);
+      padding: 0.2vh 1.5vw;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2vw;
+      flex-grow: 1;
+      min-height: 0;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 1.5vh 1.8vw;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h2 {
+      font-size: 4.8vh;
+      color: var(--accent-gold);
+      border-bottom: 2px solid var(--border-subtle);
+      padding-bottom: 1vh;
+      margin-bottom: 1vh;
+      text-align: center;
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      flex-grow: 1;
+      list-style: none;
+    }
+
+    .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 4.8vh;
+      padding: 0.5vh 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+      line-height: 1.1;
+    }
+
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+
+    .prayer-name {
+      font-weight: 800;
+    }
+
+    .prayer-time {
+      font-weight: 800;
+      color: var(--accent-gold);
+      text-align: left;
+    }
+
+    .prayer-note {
+      display: block;
+      font-size: 2.8vh;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.2vh;
+    }
+
+    footer {
+      margin-top: 1.5vh;
+      background-color: var(--card-bg);
+      border: 2px solid var(--accent-gold);
+      border-radius: 10px;
+      padding: 1.2vh 1.8vw;
+      display: flex;
+      align-items: center;
+      gap: 1.5vw;
+    }
+
+    .notice-badge {
+      background-color: var(--accent-gold);
+      color: var(--bg-dark);
+      font-size: 3.2vh;
+      font-weight: 800;
+      padding: 0.5vh 1.2vw;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .notice-text {
+      font-size: 3.8vh;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-area">
+      <h1>בית כנסת הראל - בת ים</h1>
+      <div class="date-area" id="current-date">&nbsp;</div>
+    </div>
+    <div class="clock" id="live-clock">--:--:--</div>
+  </header>
+
+  <main>
+    <!-- תפילות בימי חול -->
+    <section class="card">
+      <h2>תפילות בימי חול</h2>
+      <ul class="schedule-list">
+        <li class="schedule-item">
+          <span class="prayer-name">שחרית<span class="prayer-note">הודו (קבוע)</span></span>
+          <span class="prayer-time">05:30</span>
+        </li>
+        <li class="schedule-item">
+          <span class="prayer-name">מנחה</span>
+          <span class="prayer-time">16:15</span>
+        </li>
+        <li class="schedule-item">
+          <span class="prayer-name">ערבית</span>
+          <span class="prayer-time">צאת כוכבים</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- שבת קודש -->
+    <section class="card">
+      <h2>שבת קודש</h2>
+      <ul class="schedule-list">
+        <li class="schedule-item">
+          <span class="prayer-name">שחרית<span class="prayer-note">קבוע</span></span>
+          <span class="prayer-time">07:15</span>
+        </li>
+        <li class="schedule-item">
+          <span class="prayer-name">שיעור תורה</span>
+          <span class="prayer-time">14:30</span>
+        </li>
+        <li class="schedule-item">
+          <span class="prayer-name">מנחה</span>
+          <span class="prayer-time">15:30</span>
+        </li>
+        <li class="schedule-item">
+          <span class="prayer-name">סעודה שלישית</span>
+          <span class="prayer-time">16:00</span>
+        </li>
+        <li class="schedule-item">
+          <span class="prayer-name">ערבית</span>
+          <span class="prayer-time">5 דק' אחר צאת</span>
+        </li>
+        <li class="schedule-item">
+          <span class="prayer-name">הבדלה</span>
+          <span class="prayer-time">בסיום התפילה</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="notice-badge">הודעות שונות</div>
+    <div class="notice-text">בברכת שבת שלום ומבורך לכל מתפללי בית הכנסת!</div>
+  </footer>
+
+  <script>
+    function updateClockAndDate() {
+      const now = new Date();
+      document.getElementById("live-clock").textContent = now.toLocaleTimeString('he-IL', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      const hebrewDate = new Intl.DateTimeFormat('he-IL-u-ca-hebrew', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(now);
+
+      const gregorianDate = new Intl.DateTimeFormat('he-IL', {
+        day: 'numeric',
+        month: 'numeric',
+        year: 'numeric'
+      }).format(now);
+
+      document.getElementById("current-date").textContent = `${hebrewDate}  |  ${gregorianDate}`;
+    }
+
+    function checkForUpdates() {
+      fetch(window.location.href, { method: 'HEAD', cache: 'no-store' })
+        .then(response => {
+          if (response.ok) window.location.reload();
+        })
+        .catch(() => {});
+    }
+
+    updateClockAndDate();
+    setInterval(updateClockAndDate, 1000);
+    setInterval(checkForUpdates, 5 * 60 * 1000);
+  </script>
+</body>
+</html>
