@@ -1,4 +1,10 @@
-  <!-- Tailwind CSS -->
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בית הכנסת הראל - בת ים | לוח מודעות וזמני תפילה</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Frank Ruhl Libre & Heebo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,4 +224,419 @@
             <div class="text-xs text-gold-200/40 tracking-wide text-center sm:text-right">
                 מוקדש להצלחת ורפואת כל קהל מתפללי בית הכנסת הראל - בת ים
             </div>
-            <button id="open-admin-btn" class="group flex items-center gap-  
+            <button id="open-admin-btn" class="group flex items-center gap-2 px-3 py-1.5 rounded-lg bg-night-800/80 hover:bg-gold-400/20 border border-gold-400/20 hover:border-gold-400/60 text-gold-200/70 hover:text-gold-100 transition-all cursor-pointer">
+                <i data-lucide="settings" class="w-4 h-4 group-hover:rotate-90 transition-transform duration-300"></i>
+                <span class="text-xs font-medium">ניהול</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- ממשק ניהול ועריכה (Modal) -->
+    <div id="admin-modal" class="fixed inset-0 z-40 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-night-800 gold-border rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+            
+            <div class="px-4 sm:px-6 py-3 sm:py-4 bg-night-900 border-b border-gold-400/30 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 sm:w-6 sm:h-6 text-gold-400"></i>
+                    <h2 class="font-serif text-lg sm:text-2xl font-bold text-gold-100">לוח ניהול ועדכון בזמן אמת</h2>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="save-all-btn" class="px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-night-900 font-bold text-sm flex items-center gap-1.5 sm:gap-2 shadow-lg transition-all cursor-pointer">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        שמור
+                    </button>
+                    <button id="close-admin-btn" class="p-1.5 sm:p-2 rounded-xl bg-night-700 hover:bg-red-900/50 text-gold-200 hover:text-white transition-colors cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex border-b border-gold-400/20 bg-night-900/50 px-6 gap-2 shrink-0 overflow-x-auto">
+                <button data-tab="general" class="admin-tab px-4 py-3 text-sm font-medium border-b-2 border-gold-400 text-gold-200 cursor-pointer">כללי ופרשה</button>
+                <button data-tab="weekday" class="admin-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gold-200/60 hover:text-gold-200 cursor-pointer">תפילות חול</button>
+                <button data-tab="shabbat" class="admin-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gold-200/60 hover:text-gold-200 cursor-pointer">תפילות שבת</button>
+                <button data-tab="shiurim" class="admin-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gold-200/60 hover:text-gold-200 cursor-pointer">שיעורי תורה</button>
+                <button data-tab="announcements" class="admin-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gold-200/60 hover:text-gold-200 cursor-pointer">הודעות קהילה</button>
+                <button data-tab="memorials" class="admin-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gold-200/60 hover:text-gold-200 cursor-pointer">אזכרות</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 admin-scroll space-y-6">
+                
+                <div id="tab-general" class="tab-content space-y-4">
+                    <div>
+                        <label class="block text-sm text-gold-200 mb-1.5 font-medium">שם בית הכנסת</label>
+                        <input id="input-synagogue-name" type="text" class="w-full bg-night-900 border border-gold-400/30 rounded-xl px-4 py-2.5 text-gold-100 focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gold-200 mb-1.5 font-medium">פרשת השבוע</label>
+                        <input id="input-parasha" type="text" class="w-full bg-night-900 border border-gold-400/30 rounded-xl px-4 py-2.5 text-gold-100 focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div id="tab-weekday" class="tab-content hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-gold-100">רשימת תפילות ימי חול</h3>
+                        <button onclick="addItem('weekdayPrayers')" class="px-3 py-1.5 bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400/40 rounded-lg text-sm text-gold-200 flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="plus" class="w-4 h-4"></i> הוסף תפילה
+                        </button>
+                    </div>
+                    <div id="admin-weekday-list" class="space-y-3"></div>
+                </div>
+
+                <div id="tab-shabbat" class="tab-content hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-gold-100">רשימת תפילות שבת קודש</h3>
+                        <button onclick="addItem('shabbatPrayers')" class="px-3 py-1.5 bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400/40 rounded-lg text-sm text-gold-200 flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="plus" class="w-4 h-4"></i> הוסף תפילה
+                        </button>
+                    </div>
+                    <div id="admin-shabbat-list" class="space-y-3"></div>
+                </div>
+
+                <div id="tab-shiurim" class="tab-content hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-gold-100">שיעורי תורה קבועים</h3>
+                        <button onclick="addItem('shiurim')" class="px-3 py-1.5 bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400/40 rounded-lg text-sm text-gold-200 flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="plus" class="w-4 h-4"></i> הוסף שיעור
+                        </button>
+                    </div>
+                    <div id="admin-shiurim-list" class="space-y-3"></div>
+                </div>
+
+                <div id="tab-announcements" class="tab-content hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-gold-100">הודעות קהילה וגבאים</h3>
+                        <button onclick="addItem('announcements')" class="px-3 py-1.5 bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400/40 rounded-lg text-sm text-gold-200 flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="plus" class="w-4 h-4"></i> הוסף הודעה
+                        </button>
+                    </div>
+                    <div id="admin-announcements-list" class="space-y-3"></div>
+                </div>
+
+                <div id="tab-memorials" class="tab-content hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-gold-100">אזכרות ועילוי נשמה</h3>
+                        <button onclick="addItem('memorials')" class="px-3 py-1.5 bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400/40 rounded-lg text-sm text-gold-200 flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="plus" class="w-4 h-4"></i> הוסף אזכרה
+                        </button>
+                    </div>
+                    <div id="admin-memorials-list" class="space-y-3"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- לוגיקה וסנכרון Firebase Firestore -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCMznkLojQn0oGJaUGCOfJosQ52iqc1hEY",
+            authDomain: "harel-board.firebaseapp.com",
+            projectId: "harel-board",
+            storageBucket: "harel-board.firebasestorage.app",
+            messagingSenderId: "347251687736",
+            appId: "1:347251687736:web:eada02d30a7dab2cc5c1cd",
+            measurementId: "G-BJCF8SR1CE"
+        };
+
+        const defaultData = {
+            synagogueName: "בית הכנסת הראל - בת ים",
+            parasha: "פרשת ויחי",
+            weekdayPrayers: [
+                { name: "שחרית (מניין א')", time: "05:30" },
+                { name: "מנחה גדולה", time: "13:15" },
+                { name: "מנחה", time: "16:30" },
+                { name: "ערבית (בזמן צאת הכוכבים)", time: "17:15" }
+            ],
+            shabbatPrayers: [
+                { name: "קבלת שבת וערבית", time: "16:35" },
+                { name: "שחרית של שבת", time: "07:15" },
+                { name: "מנחה של שבת", time: "16:15" },
+                { name: "צאת שבת וערבית", time: "17:25" }
+            ],
+            shiurim: [
+                { title: "הדף היומי - גמרא", rabbi: "הרב משה כהן שליט\"א", schedule: "ימים א'-ה' | 19:30" },
+                { title: "הלכה ופרשת שבוע", rabbi: "הרב יוסף לוי שליט\"א", schedule: "שבת קודש | 15:15" },
+                { title: "תהילים ומוסר לילדים", rabbi: "ר' דוד אברהם", schedule: "שבת קודש | 14:30" }
+            ],
+            announcements: [
+                { text: "קידוש רבה יתקיים בשבת קודש לאחר התפילה באדיבות משפחת ישראלי הי\"ו." },
+                { text: "הציבור מתבקש לשמור על קדושת בית הכנסת ולכבות טלפונים ניידים בזמן התפילה." }
+            ],
+            memorials: [
+                { name: "ר' אברהם בן שרה ז\"ל", date: "כ\"ב בטבת" },
+                { name: "מרת רבקה בת חנה ע\"ה", date: "כ\"ד בטבת" },
+                { name: "ר' יצחק בן רחל ז\"ל", date: "כ\"ו בטבת" },
+                { name: "מרת לאה בת שושנה ע\"ה", date: "כ\"ז בטבת" }
+            ]
+        };
+
+        let appData = JSON.parse(JSON.stringify(defaultData));
+        let db = null;
+        let docRef = null;
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const clockEl = document.getElementById('live-clock');
+            clockEl.textContent = now.toLocaleTimeString('he-IL', { hour12: false });
+
+            const gregEl = document.getElementById('gregorian-date');
+            gregEl.textContent = now.toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            try {
+                const hebEl = document.getElementById('hebrew-date');
+                hebEl.textContent = new Intl.DateTimeFormat('he-IL-u-ca-hebrew', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(now);
+            } catch (e) {}
+        }
+
+        function setConnectionBadge(connected, label) {
+            const statusEl = document.getElementById('connection-status');
+            if (!statusEl) return;
+            if (connected) {
+                statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ${label || 'מחובר לענן'}`;
+                statusEl.className = "text-xs text-emerald-400/90 flex items-center gap-1 bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-500/20";
+            } else {
+                statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> ${label || 'מצב תצוגה מקומי'}`;
+                statusEl.className = "text-xs text-amber-400/90 flex items-center gap-1 bg-amber-950/40 px-2.5 py-0.5 rounded-full border border-amber-500/20";
+            }
+        }
+
+        function renderDisplay() {
+            document.getElementById('display-synagogue-name').textContent = appData.synagogueName || defaultData.synagogueName;
+            document.getElementById('display-parasha').textContent = appData.parasha || defaultData.parasha;
+
+            // תפילות חול - קומפקטי וברור
+            const weekdayEl = document.getElementById('weekday-prayers-list');
+            weekdayEl.innerHTML = (appData.weekdayPrayers || []).map(p => `
+                <div class="flex items-center justify-between bg-night-900/60 border border-gold-400/20 rounded-xl px-3.5 py-1.5 lg:py-2 shadow-inner gap-2">
+                    <span class="text-base lg:text-lg font-medium text-gold-100 leading-tight">${escapeHtml(p.name)}</span>
+                    <span class="font-mono text-lg lg:text-xl font-bold text-gold-300 tabular-nums shrink-0">${escapeHtml(p.time)}</span>
+                </div>
+            `).join('');
+
+            // תפילות שבת - קומפקטי וברור
+            const shabbatEl = document.getElementById('shabbat-prayers-list');
+            shabbatEl.innerHTML = (appData.shabbatPrayers || []).map(p => `
+                <div class="flex items-center justify-between bg-night-900/60 border border-gold-400/20 rounded-xl px-3.5 py-1.5 lg:py-2 shadow-inner gap-2">
+                    <span class="text-base lg:text-lg font-medium text-gold-100 leading-tight">${escapeHtml(p.name)}</span>
+                    <span class="font-mono text-lg lg:text-xl font-bold text-gold-300 tabular-nums shrink-0">${escapeHtml(p.time)}</span>
+                </div>
+            `).join('');
+
+            // שיעורי תורה
+            const shiurimEl = document.getElementById('shiurim-list');
+            shiurimEl.innerHTML = (appData.shiurim || []).map(s => `
+                <div class="bg-night-900/60 border-r-4 border-r-gold-400 border border-gold-400/20 rounded-xl p-2.5 lg:p-3 flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <span class="text-base lg:text-lg font-bold text-gold-100 leading-tight">${escapeHtml(s.title)}</span>
+                        <span class="text-xs font-medium text-gold-300 bg-gold-400/10 px-2 py-0.5 rounded-lg border border-gold-400/30">${escapeHtml(s.schedule)}</span>
+                    </div>
+                    <span class="text-xs lg:text-sm text-gold-200/80">${escapeHtml(s.rabbi)}</span>
+                </div>
+            `).join('');
+
+            // הודעות קהילה
+            const annEl = document.getElementById('announcements-list');
+            annEl.innerHTML = (appData.announcements || []).map(a => `
+                <div class="flex items-start gap-2 bg-gold-400/5 border border-gold-400/20 rounded-xl p-2.5 lg:p-3">
+                    <i data-lucide="chevron-left" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                    <p class="text-sm lg:text-base text-gold-100 leading-snug">${escapeHtml(a.text)}</p>
+                </div>
+            `).join('');
+
+            // אזכרות
+            const memEl = document.getElementById('memorials-list');
+            memEl.innerHTML = (appData.memorials || []).map(m => `
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-night-900/70 border border-gold-400/25 rounded-xl px-3.5 py-2 lg:py-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400/80 flame-flicker shrink-0"></span>
+                        <span class="text-base lg:text-lg font-serif font-bold text-gold-100 leading-tight">${escapeHtml(m.name)}</span>
+                    </div>
+                    <span class="text-xs lg:text-sm font-medium text-gold-300/90 bg-night-800 px-2.5 py-0.5 rounded-lg border border-gold-400/20 shrink-0">${escapeHtml(m.date)}</span>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderAdminForms() {
+            document.getElementById('input-synagogue-name').value = appData.synagogueName || '';
+            document.getElementById('input-parasha').value = appData.parasha || '';
+
+            const renderSimplePrayerList = (listKey, containerId) => {
+                const container = document.getElementById(containerId);
+                container.innerHTML = (appData[listKey] || []).map((item, idx) => `
+                    <div class="flex items-center gap-3 bg-night-900 p-3 rounded-xl border border-gold-400/20">
+                        <input type="text" value="${escapeHtml(item.name)}" onchange="updateField('${listKey}', ${idx}, 'name', this.value)" placeholder="שם התפילה" class="flex-1 bg-night-800 border border-gold-400/30 rounded-lg px-3 py-2 text-gold-100 text-sm">
+                        <input type="text" value="${escapeHtml(item.time)}" onchange="updateField('${listKey}', ${idx}, 'time', this.value)" placeholder="05:30" class="w-28 bg-night-800 border border-gold-400/30 rounded-lg px-3 py-2 text-gold-100 font-mono text-center text-sm">
+                        <button onclick="removeItem('${listKey}', ${idx})" class="p-2 text-red-400 hover:bg-red-950/50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                `).join('');
+            };
+
+            renderSimplePrayerList('weekdayPrayers', 'admin-weekday-list');
+            renderSimplePrayerList('shabbatPrayers', 'admin-shabbat-list');
+
+            document.getElementById('admin-shiurim-list').innerHTML = (appData.shiurim || []).map((item, idx) => `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-night-900 p-3 rounded-xl border border-gold-400/20 items-center">
+                    <input type="text" value="${escapeHtml(item.title)}" onchange="updateField('shiurim', ${idx}, 'title', this.value)" placeholder="שם השיעור" class="md:col-span-4 bg-night-800 border border-gold-400/30 rounded-lg px-3 py-2 text-gold-100 text-sm">
+                    <input type="text" value="${escapeHtml(item.rabbi)}" onchange="updateField('shiurim', ${idx}, 'rabbi', this.value)" placeholder="שם הרב" class="md:col-span-4 bg-night-800 border border-gold-400/30 rounded-lg px-3 py-2 text-gold-100 text-sm">
+                    <input type="text" value="${escapeHtml(item.schedule)}" onchange="updateField('shiurim', ${idx}, 'schedule', this.value)" placeholder="ימים ושעות" class="md:col-span-3 bg-night-800 border border-gold-400/30 rounded-lg px-3 py-2 text-gold-100 text-sm">
+                    <button onclick="removeItem('shiurim', ${idx})" class="md:col-span-1 p-2 text-red-400 hover:bg-red-950/50 rounded-lg flex justify-center cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-announcements-list').innerHTML = (appData.announcements || []).map((item, idx) => `
+                <div class="flex items-center gap-3 bg-night-900 p-3 rounded-xl border border-gold-400/20">
+                    <input type="text" value="${escapeHtml(item.text)}" onchange="updateField('announcements', ${idx}, 'text', this.value)" placeholder="טקסט ההודעה" class="flex-1 bg-night-800 border border-gold-400/30 rounded-lg px-3 py-2 text-gold-100 text-sm">
+                    <button onclick="removeItem('announcements', ${idx})" class="p-2 text-red-400 hover:bg-red-950/50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-memorials-list').innerHTML = (appData.memorials || []).map((item, idx) => `
+                <div class="flex items-center gap-3 bg-night-900 p-3 rounded-xl border border-gold-400/20">
+                    <input type="text" value="${escapeHtml(item.name)}" onchange="updateField('memorials', ${idx}, 'name', this.value)" placeholder="שם מלא (בן/בת)" class="flex-1 bg-night-800 border border-gold-400/30 rounded-lg px-3 py-2 text-gold-100 text-sm">
+                    <input type="text" value="${escapeHtml(item.date)}" onchange="updateField('memorials', ${idx}, 'date', this.value)" placeholder="תאריך עברי" class="w-40 bg-night-800 border border-gold-400/30 rounded-lg px-3 py-2 text-gold-100 text-sm">
+                    <button onclick="removeItem('memorials', ${idx})" class="p-2 text-red-400 hover:bg-red-950/50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        window.updateField = (listKey, index, field, value) => {
+            if (appData[listKey] && appData[listKey][index]) {
+                appData[listKey][index][field] = value;
+            }
+        };
+
+        window.removeItem = (listKey, index) => {
+            appData[listKey].splice(index, 1);
+            renderAdminForms();
+        };
+
+        window.addItem = (listKey) => {
+            if (!appData[listKey]) appData[listKey] = [];
+            if (listKey === 'weekdayPrayers' || listKey === 'shabbatPrayers') {
+                appData[listKey].push({ name: "תפילה חדשה", time: "00:00" });
+            } else if (listKey === 'shiurim') {
+                appData[listKey].push({ title: "שיעור חדש", rabbi: "הרב ...", schedule: "יום וזמן" });
+            } else if (listKey === 'announcements') {
+                appData[listKey].push({ text: "הודעה חדשה לציבור..." });
+            } else if (listKey === 'memorials') {
+                appData[listKey].push({ name: "פלוני בן פלוני ז\"ל", date: "א' בטבת" });
+            }
+            renderAdminForms();
+        };
+
+        async function saveData() {
+            appData.synagogueName = document.getElementById('input-synagogue-name').value;
+            appData.parasha = document.getElementById('input-parasha').value;
+
+            renderDisplay();
+
+            if (docRef) {
+                try {
+                    await setDoc(docRef, {
+                        ...appData,
+                        updatedAt: new Date().toISOString()
+                    });
+                    showToast("הנתונים נשמרו בענן ועודכנו בזמן אמת!");
+                } catch (err) {
+                    console.error("Error saving to Firestore:", err);
+                    showToast("עודכן מקומית (שגיאת הרשאות/חיבור לענן)");
+                }
+            } else {
+                showToast("הנתונים עודכנו על המסך!");
+            }
+
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function initFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                docRef = doc(db, "boards", "harel-main");
+
+                onSnapshot(docRef, (snapshot) => {
+                    setConnectionBadge(true, 'מחובר לענן');
+                    if (snapshot.exists()) {
+                        const cloudData = snapshot.data();
+                        appData = {
+                            ...defaultData,
+                            ...cloudData
+                        };
+                        renderDisplay();
+                    } else {
+                        setDoc(docRef, defaultData).catch(e => console.error("Initial seed failed:", e));
+                    }
+                }, (error) => {
+                    console.error("Firestore listener error:", error);
+                    setConnectionBadge(false, 'שגיאת חיבור לענן');
+                });
+            } catch (err) {
+                console.warn("Firebase init error:", err);
+                setConnectionBadge(false, 'מצב תצוגה מקומי');
+            }
+        }
+
+        document.getElementById('open-admin-btn').addEventListener('click', () => {
+            renderAdminForms();
+            document.getElementById('admin-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('close-admin-btn').addEventListener('click', () => {
+            document.getElementById('admin-modal').classList.add('hidden');
+        });
+
+        document.getElementById('save-all-btn').addEventListener('click', saveData);
+
+        document.querySelectorAll('.admin-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab').forEach(t => {
+                    t.classList.remove('border-gold-400', 'text-gold-200');
+                    t.classList.add('border-transparent', 'text-gold-200/60');
+                });
+                btn.classList.add('border-gold-400', 'text-gold-200');
+                btn.classList.remove('border-transparent', 'text-gold-200/60');
+
+                const target = btn.getAttribute('data-tab');
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+                document.getElementById(`tab-${target}`).classList.remove('hidden');
+            });
+        });
+
+        updateClock();
+        setInterval(updateClock, 1000);
+        renderDisplay();
+        initFirebase();
+    </script>
+</body>
+</html>
