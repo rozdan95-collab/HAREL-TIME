@@ -97,7 +97,7 @@
 <body class="min-h-screen lg:h-screen w-full lg:w-screen flex flex-col font-sans select-none overflow-y-auto lg:overflow-hidden overflow-x-hidden">
 
     <!-- מסגרת חיצונית דקורטיבית זהובה -->
-    <div class="fixed inset-1 lg:inset-1.5 pointer-events-none border border-gold-400/20 rounded-xl lg:rounded-2xl z-10"></div>
+    <div class="fixed inset-1 pointer-events-none border border-gold-400/20 rounded-xl lg:rounded-2xl z-10"></div>
 
     <!-- הודעת סטטוס צפה (Toast) -->
     <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
@@ -107,38 +107,37 @@
         </div>
     </div>
 
-    <!-- תצוגת מסך ראשית -->
-    <div class="flex-1 flex flex-col p-3 lg:p-4 gap-3 w-full lg:h-full max-w-[1920px] mx-auto relative z-0 min-h-0">
+    <!-- תצוגת מסך ראשית מותאמת ל-22-23 אינץ' -->
+    <div class="flex-1 flex flex-col p-2.5 lg:p-3 gap-2.5 w-full lg:h-full max-w-[1920px] mx-auto relative z-0 min-h-0">
 
-        <!-- כותרת עליונה (Header) -->
-        <header class="glass-card gold-border rounded-2xl px-4 py-2.5 lg:px-7 lg:py-3.5 flex flex-col lg:flex-row items-center justify-between gap-2 lg:gap-4 shrink-0 relative overflow-hidden">
+        <!-- כותרת עליונה (Header) קומפקטית וברורה -->
+        <header class="glass-card gold-border rounded-2xl px-4 py-2 lg:px-5 lg:py-2.5 flex flex-col lg:flex-row items-center justify-between gap-2 shrink-0 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent opacity-75"></div>
             
-            <!-- צד ימין (או שמאל ברוסית): לוגו + שם + כפתורי שפה -->
-            <div class="flex flex-col sm:flex-row items-center gap-3 lg:gap-5">
-                <div class="w-11 h-11 lg:w-14 lg:h-14 rounded-full border-2 border-gold-400/60 flex items-center justify-center bg-night-900/80 shadow-inner shrink-0">
-                    <i data-lucide="sparkles" class="w-6 h-6 lg:w-7 lg:h-7 text-gold-400"></i>
+            <div class="flex flex-col sm:flex-row items-center gap-2.5 lg:gap-4">
+                <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-full border-2 border-gold-400/60 flex items-center justify-center bg-night-900/80 shadow-inner shrink-0">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-gold-400"></i>
                 </div>
                 <div class="text-center sm:text-start">
-                    <h1 id="display-synagogue-name" class="font-serif text-2xl sm:text-3xl lg:text-5xl font-bold gold-text-gradient tracking-wide leading-tight">
+                    <h1 id="display-synagogue-name" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold gold-text-gradient tracking-wide leading-tight">
                         בית הכנסת הראל - בת ים
                     </h1>
-                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-1.5">
-                        <span class="px-3 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-sm lg:text-base font-medium flex items-center gap-1.5">
-                            <i data-lucide="book-open" class="w-4 h-4 text-gold-400"></i>
-                            <span id="display-parasha">פרשת ויחי</span>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-1">
+                        <span class="px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-xs lg:text-sm font-medium flex items-center gap-1.5">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5 text-gold-400"></i>
+                            <span id="display-parasha">פרשת שמות</span>
                         </span>
-                        <span id="connection-status" class="text-xs lg:text-sm text-amber-400/90 flex items-center gap-1 bg-amber-950/40 px-2.5 py-0.5 rounded-full border border-amber-500/20">
-                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="connection-status" class="text-xs text-amber-400/90 flex items-center gap-1 bg-amber-950/40 px-2.5 py-0.5 rounded-full border border-amber-500/20">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
                             מתחבר לענן...
                         </span>
 
                         <!-- כפתורי שפה נפרדים: עברית / Русский -->
-                        <div class="flex items-center gap-1.5 bg-night-900/80 p-1 rounded-xl border border-gold-400/30 ms-1">
-                            <button id="btn-lang-he" onclick="setLanguage('he')" class="px-3 py-1 rounded-lg text-xs lg:text-sm font-bold transition-all cursor-pointer bg-gold-400 text-night-900 shadow">
+                        <div class="flex items-center gap-1 bg-night-900/80 p-0.5 rounded-lg border border-gold-400/30 ms-1">
+                            <button id="btn-lang-he" onclick="setLanguage('he')" class="px-2.5 py-0.5 rounded-md text-xs font-bold transition-all cursor-pointer bg-gold-400 text-night-900 shadow">
                                 עברית
                             </button>
-                            <button id="btn-lang-ru" onclick="setLanguage('ru')" class="px-3 py-1 rounded-lg text-xs lg:text-sm font-bold transition-all cursor-pointer text-gold-200/80 hover:text-gold-100 hover:bg-gold-400/15">
+                            <button id="btn-lang-ru" onclick="setLanguage('ru')" class="px-2.5 py-0.5 rounded-md text-xs font-bold transition-all cursor-pointer text-gold-200/80 hover:text-gold-100 hover:bg-gold-400/15">
                                 Русский
                             </button>
                         </div>
@@ -146,75 +145,74 @@
                 </div>
             </div>
 
-            <!-- שעון ותאריכים מוגדלים למסך 55 אינץ' -->
-            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-5 text-center border-t border-gold-400/20 pt-2 lg:pt-0 lg:border-t-0 w-full lg:w-auto justify-center">
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center border-t border-gold-400/20 pt-1.5 lg:pt-0 lg:border-t-0 w-full lg:w-auto justify-center">
                 <div class="flex flex-col items-center lg:items-end leading-tight">
-                    <div id="hebrew-date" class="font-serif text-lg lg:text-2xl text-gold-100 font-bold">כ' בטבת תשפ"ז</div>
-                    <div id="gregorian-date" class="text-sm lg:text-lg text-gold-200/75">1 בינואר 2027</div>
+                    <div id="hebrew-date" class="font-serif text-base lg:text-xl text-gold-100 font-bold">כ"ב בטבת תשפ"ז</div>
+                    <div id="gregorian-date" class="text-xs lg:text-sm text-gold-200/75">1 בינואר 2027</div>
                 </div>
-                <div class="hidden sm:block h-10 lg:h-12 w-px bg-gold-400/30"></div>
-                <div id="live-clock" class="font-mono text-3xl sm:text-4xl lg:text-5xl font-bold text-gold-300 tracking-wider tabular-nums drop-shadow-md">
+                <div class="hidden sm:block h-8 lg:h-10 w-px bg-gold-400/30"></div>
+                <div id="live-clock" class="font-mono text-2xl sm:text-3xl lg:text-4xl font-bold text-gold-300 tracking-wider tabular-nums drop-shadow-md">
                     00:00:00
                 </div>
             </div>
         </header>
 
         <!-- תוכן מרכזי -->
-        <main class="flex-1 flex flex-col lg:grid lg:grid-cols-12 gap-3 lg:min-h-0">
+        <main class="flex-1 flex flex-col lg:grid lg:grid-cols-12 gap-2.5 lg:min-h-0">
 
             <!-- עמודה 1: זמני תפילה -->
-            <section class="w-full lg:col-span-4 flex flex-col gap-3 lg:min-h-0">
-                <div class="glass-card gold-border rounded-2xl p-3 lg:p-4 lg:flex-1 flex flex-col lg:min-h-0 overflow-hidden">
-                    <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-gold-400/25 shrink-0">
-                        <h2 id="title-weekday" class="font-serif text-xl lg:text-2xl xl:text-3xl font-bold text-gold-200 flex items-center gap-2">
-                            <i data-lucide="sun" class="w-5 h-5 lg:w-6 lg:h-6 text-gold-400 shrink-0"></i>
+            <section class="w-full lg:col-span-4 flex flex-col gap-2.5 lg:min-h-0">
+                <div class="glass-card gold-border rounded-2xl p-2.5 lg:p-3 lg:flex-1 flex flex-col lg:min-h-0 overflow-hidden">
+                    <div class="flex items-center justify-between mb-1.5 pb-1 border-b border-gold-400/25 shrink-0">
+                        <h2 id="title-weekday" class="font-serif text-lg lg:text-xl font-bold text-gold-200 flex items-center gap-1.5">
+                            <i data-lucide="sun" class="w-4 h-4 lg:w-5 lg:h-5 text-gold-400 shrink-0"></i>
                             <span>זמני תפילה - ימי חול</span>
                         </h2>
                     </div>
-                    <div id="weekday-prayers-list" class="flex-1 flex flex-col justify-center gap-2 overflow-y-auto admin-scroll"></div>
+                    <div id="weekday-prayers-list" class="flex-1 flex flex-col justify-center gap-1.5 overflow-y-auto admin-scroll"></div>
                 </div>
 
-                <div class="glass-card gold-border rounded-2xl p-3 lg:p-4 lg:flex-1 flex flex-col lg:min-h-0 overflow-hidden relative">
+                <div class="glass-card gold-border rounded-2xl p-2.5 lg:p-3 lg:flex-1 flex flex-col lg:min-h-0 overflow-hidden relative">
                     <div class="absolute top-0 left-0 w-24 h-24 bg-gold-400/5 rounded-full blur-2xl pointer-events-none"></div>
-                    <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-gold-400/25 shrink-0">
-                        <h2 id="title-shabbat" class="font-serif text-xl lg:text-2xl xl:text-3xl font-bold text-gold-200 flex items-center gap-2">
-                            <i data-lucide="flame" class="w-5 h-5 lg:w-6 lg:h-6 text-gold-400 shrink-0"></i>
+                    <div class="flex items-center justify-between mb-1.5 pb-1 border-b border-gold-400/25 shrink-0">
+                        <h2 id="title-shabbat" class="font-serif text-lg lg:text-xl font-bold text-gold-200 flex items-center gap-1.5">
+                            <i data-lucide="flame" class="w-4 h-4 lg:w-5 lg:h-5 text-gold-400 shrink-0"></i>
                             <span>זמני תפילה - שבת קודש</span>
                         </h2>
                     </div>
-                    <div id="shabbat-prayers-list" class="flex-1 flex flex-col justify-center gap-2 overflow-y-auto admin-scroll"></div>
+                    <div id="shabbat-prayers-list" class="flex-1 flex flex-col justify-center gap-1.5 overflow-y-auto admin-scroll"></div>
                 </div>
             </section>
 
             <!-- עמודה 2: שיעורי תורה והודעות -->
-            <section class="w-full lg:col-span-4 flex flex-col gap-3 lg:min-h-0">
-                <div class="glass-card gold-border rounded-2xl p-3 lg:p-4 lg:flex-[3] flex flex-col lg:min-h-0 overflow-hidden">
-                    <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-gold-400/25 shrink-0">
-                        <h2 id="title-shiurim" class="font-serif text-xl lg:text-2xl xl:text-3xl font-bold text-gold-200 flex items-center gap-2">
-                            <i data-lucide="scroll-text" class="w-5 h-5 lg:w-6 lg:h-6 text-gold-400 shrink-0"></i>
+            <section class="w-full lg:col-span-4 flex flex-col gap-2.5 lg:min-h-0">
+                <div class="glass-card gold-border rounded-2xl p-2.5 lg:p-3 lg:flex-[2] flex flex-col lg:min-h-0 overflow-hidden">
+                    <div class="flex items-center justify-between mb-1.5 pb-1 border-b border-gold-400/25 shrink-0">
+                        <h2 id="title-shiurim" class="font-serif text-lg lg:text-xl font-bold text-gold-200 flex items-center gap-1.5">
+                            <i data-lucide="scroll-text" class="w-4 h-4 lg:w-5 lg:h-5 text-gold-400 shrink-0"></i>
                             <span>שיעורי תורה קבועים</span>
                         </h2>
                     </div>
-                    <div id="shiurim-list" class="flex-1 flex flex-col justify-center gap-2.5 overflow-y-auto admin-scroll"></div>
+                    <div id="shiurim-list" class="flex-1 flex flex-col justify-center gap-1.5 overflow-y-auto admin-scroll"></div>
                 </div>
 
-                <div class="glass-card gold-border rounded-2xl p-3 lg:p-4 lg:flex-[2] flex flex-col lg:min-h-0 overflow-hidden bg-gradient-to-br from-night-700/90 to-night-900/95">
-                    <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-gold-400/25 shrink-0">
-                        <h2 id="title-announcements" class="font-serif text-xl lg:text-2xl xl:text-3xl font-bold text-gold-200 flex items-center gap-2">
-                            <i data-lucide="megaphone" class="w-5 h-5 lg:w-6 lg:h-6 text-gold-400 shrink-0"></i>
+                <div class="glass-card gold-border rounded-2xl p-2.5 lg:p-3 lg:flex-[3] flex flex-col lg:min-h-0 overflow-hidden bg-gradient-to-br from-night-700/90 to-night-900/95">
+                    <div class="flex items-center justify-between mb-1.5 pb-1 border-b border-gold-400/25 shrink-0">
+                        <h2 id="title-announcements" class="font-serif text-lg lg:text-xl font-bold text-gold-200 flex items-center gap-1.5">
+                            <i data-lucide="megaphone" class="w-4 h-4 lg:w-5 lg:h-5 text-gold-400 shrink-0"></i>
                             <span>הודעות הגבאים והקהילה</span>
                         </h2>
                     </div>
-                    <div id="announcements-list" class="flex-1 flex flex-col justify-center gap-2.5 overflow-y-auto admin-scroll"></div>
+                    <div id="announcements-list" class="flex-1 flex flex-col justify-center gap-1.5 overflow-y-auto admin-scroll"></div>
                 </div>
             </section>
 
             <!-- עמודה 3: אזכרות -->
             <section class="w-full lg:col-span-4 flex flex-col lg:min-h-0">
-                <div class="glass-card gold-border rounded-2xl p-3 lg:p-4 lg:flex-1 flex flex-col lg:min-h-0 overflow-hidden relative">
-                    <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-gold-400/25 shrink-0">
-                        <h2 id="title-memorials" class="font-serif text-xl lg:text-2xl xl:text-3xl font-bold text-gold-200 flex items-center gap-2">
-                            <svg class="w-6 h-6 text-amber-400 flame-flicker shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <div class="glass-card gold-border rounded-2xl p-2.5 lg:p-3 lg:flex-1 flex flex-col lg:min-h-0 overflow-hidden relative">
+                    <div class="flex items-center justify-between mb-1.5 pb-1 border-b border-gold-400/25 shrink-0">
+                        <h2 id="title-memorials" class="font-serif text-lg lg:text-xl font-bold text-gold-200 flex items-center gap-1.5">
+                            <svg class="w-5 h-5 text-amber-400 flame-flicker shrink-0" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 2C12 2 7 8.2 7 13.5C7 16.5 9.2 19 12 19C14.8 19 17 16.5 17 13.5C17 8.2 12 2 12 2ZM12 17C10.3 17 9 15.6 9 13.8C9 11.4 11.1 8.1 12 6.8C12.9 8.1 15 11.4 15 13.8C15 15.6 13.7 17 12 17Z"/>
                                 <rect x="8" y="20" width="8" height="2" rx="1"/>
                             </svg>
@@ -222,23 +220,23 @@
                         </h2>
                     </div>
                     
-                    <p id="memorials-subtitle" class="text-sm lg:text-base text-gold-200/75 mb-2 text-center font-serif italic shrink-0">
+                    <p id="memorials-subtitle" class="text-xs lg:text-sm text-gold-200/75 mb-1.5 text-center font-serif italic shrink-0">
                         "תְּהֵא נִשְׁמָתָם צְרוּרָה בִּצְרוֹר הַחַיִּים"
                     </p>
 
-                    <div id="memorials-list" class="flex-1 flex flex-col justify-center gap-2.5 overflow-y-auto admin-scroll"></div>
+                    <div id="memorials-list" class="flex-1 flex flex-col justify-center gap-1.5 overflow-y-auto admin-scroll"></div>
                 </div>
             </section>
         </main>
 
         <!-- כותרת תחתונה וכפתור ניהול -->
-        <footer class="flex flex-col sm:flex-row items-center justify-between gap-2 px-2 py-1 shrink-0">
-            <div id="footer-dedication" class="text-xs lg:text-sm text-gold-200/50 tracking-wide text-center sm:text-start">
+        <footer class="flex flex-col sm:flex-row items-center justify-between gap-1 px-2 py-0.5 shrink-0">
+            <div id="footer-dedication" class="text-xs text-gold-200/50 tracking-wide text-center sm:text-start">
                 מוקדש להצלחת ורפואת כל קהל מתפללי בית הכנסת הראל - בת ים
             </div>
-            <button id="open-admin-btn" class="group flex items-center gap-2 px-3 py-1.5 rounded-lg bg-night-800/80 hover:bg-gold-400/20 border border-gold-400/20 hover:border-gold-400/60 text-gold-200/80 hover:text-gold-100 transition-all cursor-pointer">
-                <i data-lucide="settings" class="w-4 h-4 group-hover:rotate-90 transition-transform duration-300"></i>
-                <span id="admin-btn-text" class="text-xs lg:text-sm font-medium">ניהול</span>
+            <button id="open-admin-btn" class="group flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-night-800/80 hover:bg-gold-400/20 border border-gold-400/20 hover:border-gold-400/60 text-gold-200/80 hover:text-gold-100 transition-all cursor-pointer">
+                <i data-lucide="settings" class="w-3.5 h-3.5 group-hover:rotate-90 transition-transform duration-300"></i>
+                <span id="admin-btn-text" class="text-xs font-medium">ניהול</span>
             </button>
         </footer>
     </div>
@@ -356,37 +354,33 @@
 
         const defaultData = {
             synagogueName: "בית הכנסת הראל - בת ים",
-            parasha: "פרשת ויחי",
+            parasha: "פרשת שמות",
             weekdayPrayers: [
                 { name: "שחרית (מניין א')", time: "05:30" },
                 { name: "מנחה גדולה", time: "13:15" },
-                { name: "מנחה", time: "16:30" },
-                { name: "ערבית (בזמן צאת הכוכבים)", time: "17:15" }
+                { name: "מנחה", time: "16:15" },
+                { name: "ערבית (בזמן צאת הכוכבים)", time: "17:00" }
             ],
             shabbatPrayers: [
                 { name: "קבלת שבת וערבית", time: "16:35" },
                 { name: "שחרית של שבת", time: "07:15" },
-                { name: "מנחה של שבת", time: "16:15" },
+                { name: "מנחה של שבת", time: "15:45" },
                 { name: "צאת שבת וערבית", time: "17:25" }
             ],
             shiurim: [
-                { title: "הדף היומי - גמרא", rabbi: "הרב משה כהן שליט\"א", schedule: "ימים א'-ה' | 19:30" },
-                { title: "הלכה ופרשת שבוע", rabbi: "הרב יוסף לוי שליט\"א", schedule: "שבת קודש | 15:15" },
-                { title: "תהילים ומוסר לילדים", rabbi: "ר' דוד אברהם", schedule: "שבת קודש | 14:30" }
+                { title: "הלכה ופרשת שבוע", rabbi: "הרב דניאל יהושע שליט\"א", schedule: "שבת קודש | 14:45" }
             ],
             announcements: [
-                { text: "קידוש רבה יתקיים בשבת קודש לאחר התפילה באדיבות משפחת ישראלי הי\"ו." },
                 { text: "הציבור מתבקש לשמור על קדושת בית הכנסת ולכבות טלפונים ניידים בזמן התפילה." }
             ],
             memorials: [
-                { name: "ר' אברהם בן שרה ז\"ל", date: "כ\"ב בטבת" },
-                { name: "מרת רבקה בת חנה ע\"ה", date: "כ\"ד בטבת" },
-                { name: "ר' יצחק בן רחל ז\"ל", date: "כ\"ו בטבת" },
-                { name: "מרת לאה בת שושנה ע\"ה", date: "כ\"ז בטבת" }
+                { name: "ברוך מולוקנדוב בן ברוכה", date: "כ' בטבת" },
+                { name: "ז'ורה בורייב בן מזל", date: "כ' בטבת" },
+                { name: "אליהו לוי בן גוהר", date: "כ\"ג בטבת" },
+                { name: "אליהו מנור בן מרים", date: "כ\"א בטבת" }
             ]
         };
 
-        // מילון תרגום אוטומטי מעברית לרוסית עבור ממשק ומונחי בית הכנסת
         const uiStrings = {
             he: {
                 weekdayTitle: "זמני תפילה - ימי חול",
@@ -556,11 +550,11 @@
             const btnHe = document.getElementById('btn-lang-he');
             const btnRu = document.getElementById('btn-lang-ru');
             if (lang === 'he') {
-                btnHe.className = "px-3 py-1 rounded-lg text-xs lg:text-sm font-bold transition-all cursor-pointer bg-gold-400 text-night-900 shadow";
-                btnRu.className = "px-3 py-1 rounded-lg text-xs lg:text-sm font-bold transition-all cursor-pointer text-gold-200/80 hover:text-gold-100 hover:bg-gold-400/15";
+                btnHe.className = "px-2.5 py-0.5 rounded-md text-xs font-bold transition-all cursor-pointer bg-gold-400 text-night-900 shadow";
+                btnRu.className = "px-2.5 py-0.5 rounded-md text-xs font-bold transition-all cursor-pointer text-gold-200/80 hover:text-gold-100 hover:bg-gold-400/15";
             } else {
-                btnRu.className = "px-3 py-1 rounded-lg text-xs lg:text-sm font-bold transition-all cursor-pointer bg-gold-400 text-night-900 shadow";
-                btnHe.className = "px-3 py-1 rounded-lg text-xs lg:text-sm font-bold transition-all cursor-pointer text-gold-200/80 hover:text-gold-100 hover:bg-gold-400/15";
+                btnRu.className = "px-2.5 py-0.5 rounded-md text-xs font-bold transition-all cursor-pointer bg-gold-400 text-night-900 shadow";
+                btnHe.className = "px-2.5 py-0.5 rounded-md text-xs font-bold transition-all cursor-pointer text-gold-200/80 hover:text-gold-100 hover:bg-gold-400/15";
             }
 
             const s = uiStrings[lang];
@@ -611,11 +605,11 @@
             if (!statusEl) return;
             const s = uiStrings[currentLang];
             if (connected) {
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ${customLabel || s.connected}`;
-                statusEl.className = "text-xs lg:text-sm text-emerald-400/90 flex items-center gap-1 bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-500/20";
+                statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ${customLabel || s.connected}`;
+                statusEl.className = "text-xs text-emerald-400/90 flex items-center gap-1 bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-500/20";
             } else {
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> ${customLabel || s.local}`;
-                statusEl.className = "text-xs lg:text-sm text-amber-400/90 flex items-center gap-1 bg-amber-950/40 px-2.5 py-0.5 rounded-full border border-amber-500/20";
+                statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> ${customLabel || s.local}`;
+                statusEl.className = "text-xs text-amber-400/90 flex items-center gap-1 bg-amber-950/40 px-2.5 py-0.5 rounded-full border border-amber-500/20";
             }
         }
 
@@ -623,33 +617,33 @@
             document.getElementById('display-synagogue-name').textContent = translateAuto(appData.synagogueName || defaultData.synagogueName);
             document.getElementById('display-parasha').textContent = translateAuto(appData.parasha || defaultData.parasha);
 
-            // תפילות חול - פונטים מוגדלים למסך 55 אינץ'
+            // תפילות חול - מותאם ל-22-23 אינץ' ללא חיתוך
             const weekdayEl = document.getElementById('weekday-prayers-list');
             weekdayEl.innerHTML = (appData.weekdayPrayers || []).map(p => `
-                <div class="flex items-center justify-between bg-night-900/65 border border-gold-400/25 rounded-xl px-4 py-2 lg:py-2.5 shadow-inner gap-2">
-                    <span class="text-lg lg:text-xl xl:text-2xl font-semibold text-gold-100 leading-tight">${escapeHtml(translateAuto(p.name))}</span>
-                    <span class="font-mono text-xl lg:text-2xl xl:text-3xl font-bold text-gold-300 tabular-nums shrink-0">${escapeHtml(p.time)}</span>
+                <div class="flex items-center justify-between bg-night-900/65 border border-gold-400/25 rounded-lg px-3 py-1.5 shadow-inner gap-2">
+                    <span class="text-base lg:text-lg font-semibold text-gold-100 leading-tight">${escapeHtml(translateAuto(p.name))}</span>
+                    <span class="font-mono text-lg lg:text-xl font-bold text-gold-300 tabular-nums shrink-0">${escapeHtml(p.time)}</span>
                 </div>
             `).join('');
 
-            // תפילות שבת - פונטים מוגדלים למסך 55 אינץ'
+            // תפילות שבת - מותאם ל-22-23 אינץ' ללא חיתוך
             const shabbatEl = document.getElementById('shabbat-prayers-list');
             shabbatEl.innerHTML = (appData.shabbatPrayers || []).map(p => `
-                <div class="flex items-center justify-between bg-night-900/65 border border-gold-400/25 rounded-xl px-4 py-2 lg:py-2.5 shadow-inner gap-2">
-                    <span class="text-lg lg:text-xl xl:text-2xl font-semibold text-gold-100 leading-tight">${escapeHtml(translateAuto(p.name))}</span>
-                    <span class="font-mono text-xl lg:text-2xl xl:text-3xl font-bold text-gold-300 tabular-nums shrink-0">${escapeHtml(p.time)}</span>
+                <div class="flex items-center justify-between bg-night-900/65 border border-gold-400/25 rounded-lg px-3 py-1.5 shadow-inner gap-2">
+                    <span class="text-base lg:text-lg font-semibold text-gold-100 leading-tight">${escapeHtml(translateAuto(p.name))}</span>
+                    <span class="font-mono text-lg lg:text-xl font-bold text-gold-300 tabular-nums shrink-0">${escapeHtml(p.time)}</span>
                 </div>
             `).join('');
 
             // שיעורי תורה
             const shiurimEl = document.getElementById('shiurim-list');
             shiurimEl.innerHTML = (appData.shiurim || []).map(s => `
-                <div class="bg-night-900/65 border-s-4 border-s-gold-400 border border-gold-400/25 rounded-xl p-3 lg:p-3.5 flex flex-col gap-1">
-                    <div class="flex flex-wrap items-center justify-between gap-1.5">
-                        <span class="text-lg lg:text-xl xl:text-2xl font-bold text-gold-100 leading-tight">${escapeHtml(translateAuto(s.title))}</span>
-                        <span class="text-xs lg:text-sm font-semibold text-gold-300 bg-gold-400/15 px-2.5 py-0.5 rounded-lg border border-gold-400/35">${escapeHtml(translateAuto(s.schedule))}</span>
+                <div class="bg-night-900/65 border-s-4 border-s-gold-400 border border-gold-400/25 rounded-lg p-2.5 flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                        <span class="text-base lg:text-lg font-bold text-gold-100 leading-tight">${escapeHtml(translateAuto(s.title))}</span>
+                        <span class="text-xs font-semibold text-gold-300 bg-gold-400/15 px-2 py-0.5 rounded border border-gold-400/35">${escapeHtml(translateAuto(s.schedule))}</span>
                     </div>
-                    <span class="text-sm lg:text-base xl:text-lg text-gold-200/85">${escapeHtml(translateAuto(s.rabbi))}</span>
+                    <span class="text-xs lg:text-sm text-gold-200/85">${escapeHtml(translateAuto(s.rabbi))}</span>
                 </div>
             `).join('');
 
@@ -657,21 +651,21 @@
             const annEl = document.getElementById('announcements-list');
             const chevronIcon = currentLang === 'he' ? 'chevron-left' : 'chevron-right';
             annEl.innerHTML = (appData.announcements || []).map(a => `
-                <div class="flex items-start gap-2.5 bg-gold-400/5 border border-gold-400/25 rounded-xl p-3 lg:p-3.5">
-                    <i data-lucide="${chevronIcon}" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i>
-                    <p class="text-base lg:text-lg xl:text-xl text-gold-100 leading-snug">${escapeHtml(translateAuto(a.text))}</p>
+                <div class="flex items-start gap-2 bg-gold-400/5 border border-gold-400/25 rounded-lg p-2.5">
+                    <i data-lucide="${chevronIcon}" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                    <p class="text-sm lg:text-base text-gold-100 leading-snug">${escapeHtml(translateAuto(a.text))}</p>
                 </div>
             `).join('');
 
             // אזכרות
             const memEl = document.getElementById('memorials-list');
             memEl.innerHTML = (appData.memorials || []).map(m => `
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-night-900/75 border border-gold-400/30 rounded-xl px-4 py-2.5 lg:py-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400/85 flame-flicker shrink-0"></span>
-                        <span class="text-lg lg:text-xl xl:text-2xl font-serif font-bold text-gold-100 leading-tight">${escapeHtml(translateAuto(m.name))}</span>
+                <div class="flex flex-wrap items-center justify-between gap-1.5 bg-night-900/75 border border-gold-400/30 rounded-lg px-3 py-1.5 lg:py-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400/85 flame-flicker shrink-0"></span>
+                        <span class="text-base lg:text-lg font-serif font-bold text-gold-100 leading-tight">${escapeHtml(translateAuto(m.name))}</span>
                     </div>
-                    <span class="text-sm lg:text-base xl:text-lg font-medium text-gold-300 bg-night-800 px-3 py-0.5 rounded-lg border border-gold-400/25 shrink-0">${escapeHtml(translateAuto(m.date))}</span>
+                    <span class="text-xs lg:text-sm font-medium text-gold-300 bg-night-800 px-2 py-0.5 rounded border border-gold-400/25 shrink-0">${escapeHtml(translateAuto(m.date))}</span>
                 </div>
             `).join('');
 
@@ -832,4 +826,4 @@
         initFirebase();
     </script>
 </body>
-</html>
+</html>       
